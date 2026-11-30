@@ -8,7 +8,7 @@
     "list": [
       {"ver": "打印机固件1.040.5335", "note": "产线新打印机传感器参数为空时允许初始化一次为默认传感器参数", "url": "https://video.hzecool.com/yk_58B/015/ota_YK_58B_5335.bin"},
       {"ver": "云固件V0014", "note": "支持WPA-PSKWiFi密码认证方式", "url": "https://video.hzecool.com/xy_cloud/014/ota_CLOUD_MODULE_V0014.bin"},
-      {"ver": "云固件V0010", "note": "之前老的设备升级固件先升级这个", "url": "https://video.hzecool.com/xy_cloud/010/ota_CLOUD_MODULE_V0010.bin"},
+      {"ver": "云固件V0010", "note": "之前老的设备升级固件先升级这个", "url": "https://video.hzecool.com/xy_cloud/010/ota_CLOUD_MODULE_V0010.bin"}
     ]
   }
 }
