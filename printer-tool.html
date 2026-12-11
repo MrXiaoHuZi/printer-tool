@@ -125,6 +125,12 @@
   .cb-more{grid-column:1/-1;text-align:center;font-size:12px;color:var(--muted);padding:8px}
   .cb-none{grid-column:1/-1;text-align:center;padding:16px;border:1px dashed var(--line);border-radius:10px;
     font-size:13px;color:var(--muted);line-height:1.7}
+  /* ========== 设置弹窗(setBtn) ========== */
+  .set-row{display:flex;align-items:center;gap:10px;margin:12px 0}
+  .set-row label{flex:none;width:110px;font-size:13px;font-weight:600;color:var(--muted)}
+  .set-row input[type=checkbox]{flex:1;min-width:120px;height:18px;accent-color:var(--pri);margin:0}
+  .set-row input[type=checkbox]:checked{background:#e8f0fe}
+  body.dark .set-row input[type=checkbox]:checked{background:#1c2a45}
   .cb-gal{display:grid;gap:10px}
   .cb-gal img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
   .modal-box.cb-gal-modal{max-width:640px}
@@ -197,7 +203,8 @@
 
   /* ========== 弹窗 ========== */
   .modal-wrap{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:10000;display:flex;align-items:center;justify-content:center;padding:14px}
-  .modal-box{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+  .modal-box{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.3);animation:modalIn .18s cubic-bezier(.2,.8,.3,1) both}
+  @keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
   .modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);
     position:sticky;top:0;background:#fff;z-index:2;border-radius:16px 16px 0 0}
   .modal-head h4{font-size:15.5px;font-weight:700}
@@ -242,8 +249,7 @@
   body.mobile .mm-input-row{flex-direction:column}
   body.mobile .chips .chip-opt span{padding:11px 8px}
   body.mobile .res-head{flex-wrap:wrap;gap:8px}
-  /* 手机版隐藏分享按钮;默认隐藏打印机操作列(输对管理密码后恢复) */
-  body.mobile #shareBtn{display:none}
+  /* 手机版默认隐藏打印机操作列(输对管理密码后恢复) */
   body.mobile:not(.show-ops) .ops-col{display:none}
   .modal-body{padding:16px 18px}
   .modal-body label{display:block;font-size:13px;font-weight:600;margin:10px 0 6px}
@@ -417,6 +423,20 @@
   .theme-toggle .upd-dot{display:none;width:8px;height:8px;border-radius:50%;background:#fbbf24;flex:none}
   .theme-toggle.has-new{background:rgba(251,191,36,.28);border-color:#fbbf24}
   .theme-toggle.has-new .upd-dot{display:inline-block}
+  /* ========== 设置下拉(setBtn):页面设置 / 检查更新 / 下载本地版 / 分享手机版 ========== */
+  .set-dd{position:relative;display:inline-block}
+  .set-dd-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:1200;display:none;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(15,23,42,.28);padding:6px;animation:ddIn .16s ease both}
+  .set-dd.open .set-dd-menu{display:block}
+  .set-dd-item{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border:none;background:transparent;border-radius:8px;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--text);cursor:pointer;text-align:left}
+  .set-dd-item:hover{background:#f1f4f9}
+  .set-dd-item .set-dd-ic{font-size:14px;flex:none}
+  .set-dd-sep{height:1px;background:var(--line);margin:5px 6px}
+  @keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+  body.dark .set-dd-menu{background:#151c2b;border-color:var(--line)}
+  body.dark .set-dd-item:hover{background:#1d2739}
+  body.dark .set-dd-item{color:var(--text)}
+  .set-dd-item.has-new{background:#fffbeb}
+  body.dark .set-dd-item.has-new{background:rgba(251,191,36,.16)}
 
   /* ========== 深色模式(手动切换,本机记忆) ========== */
   body.dark{--bg:#0e1420;--card:#151c2b;--line:#28324a;--text:#e3e9f2;--muted:#8e99b3}
@@ -489,23 +509,18 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5.5L12 2 4 5.5V12c0 6.4 8 10 8 10z"/></svg>
       <span id="credChipTxt">接口凭据:未解锁 · 点击输入密钥</span>
     </span>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色模式" title="切换深色 / 浅色模式">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
-      深色
-    </button>
-    <button type="button" class="theme-toggle" id="updateBtn" aria-label="检查更新" title="检测服务器上的最新版本">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-      检查更新
-      <span class="upd-dot" aria-hidden="true"></span>
-    </button>
-    <button type="button" class="theme-toggle" id="saveLocalBtn" aria-label="下载本地版" title="把最新在线版保存为本地 html 文件,离线也能用">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-      下载本地版
-    </button>
-    <button type="button" class="theme-toggle" id="shareBtn" aria-label="分享手机版" title="生成手机版链接和二维码,发给同事扫码即用">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" x2="15.4" y1="10.5" y2="6.5"/><line x1="8.6" x2="15.4" y1="13.5" y2="17.5"/></svg>
-      分享手机版
-    </button>
+    <div class="set-dd" id="setDd">
+      <button type="button" class="theme-toggle" id="setBtn" aria-haspopup="menu" aria-expanded="false" title="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.9 4.9l2.1 2.1"/><path d="M17 17l2.1 2.1"/><path d="M19.9 4.9l-2.1 2.1"/><path d="M7 17l-2.1 2.1"/></svg>
+        设置
+      </button>
+      <div class="set-dd-menu" id="setDdMenu" role="menu">
+        <button type="button" class="set-dd-item" data-act="page">页面设置</button>
+        <button type="button" class="set-dd-item" data-act="update" id="setDdUpdate">检查更新</button>
+        <button type="button" class="set-dd-item" data-act="dl">下载本地版</button>
+        <button type="button" class="set-dd-item" data-act="share">分享手机版</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -562,6 +577,7 @@
     <div class="cb-quick" id="cbQuick"></div>
     <div class="cb-bar">
       <span id="cbStat" aria-live="polite">正在加载兼容数据…</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="cbSyncBtn">重新同步</button>
       <a href="https://hzecool.yuque.com/ibfx5s/oxkphb/wytoyhy0fq56prq0?singleDoc#hoEk" target="_blank" rel="noopener" title="在语雀打开原始表格">数据来自语雀原表 ↗</a>
     </div>
     <details class="cb-tips">
@@ -606,7 +622,7 @@
     <pre><code id="res" class="json language-json"></code></pre>
   </section>
 
-  <footer class="foot" id="verFoot" title="点击查看版本更新记录">云打印命令模拟工具 v.2.8.8 · 美化版 · 本地运行   -by:小胡子</footer>
+  <footer class="foot" id="verFoot" title="点击查看版本更新记录">云打印命令模拟工具 v.2.9.0 · 美化版 · 本地运行   -by:小胡子</footer>
 </main>
 
 <div id="loading"><div class="loading-box"><span class="spin"></span>处理中…</div></div>
@@ -619,7 +635,7 @@
 	/* 深色模式:读取本机记忆,避免刷新后闪白 */
 	try { if (localStorage.getItem("YK_THEME") === "dark") document.body.classList.add("dark"); } catch (e) {}
 	/* 在线更新:当前版本号 + 源地址存储键 + 内置 GitHub 更新源(国内对 CDN 域名干扰时有波动,配置多个镜像依次尝试) */
-	var APP_VERSION = "2.8.8";
+	var APP_VERSION = "2.9.0";
 	/* 原地升级持久化:升级时新版会缓存到本机(localStorage);下次打开 / 刷新本文件时,若缓存版本比本文件新,
 	   在页面启动前直接用缓存整页替换——升级一次,刷新 / 重开浏览器 / 重启电脑都不回退,仍不用重新下载文件 */
 	(function hotRestore() {
@@ -646,7 +662,9 @@
 	var OPS_PASS = "slh2016";
 	/* 版本更新记录(点底部版本号查看;发新版时在这里补一行,最新的放最上面) */
 	var VER_HISTORY = [
-		["2.8.8", "1.新增「云盒兼容性查询」:输入型号模糊搜索,查看兼容结果与实拍图<br>2.内置 404 个型号数据(数据同步自语雀原表 2026-11-24)"],
+		["2.9.0", "1.云盒兼容查询:增加手动重新同步<br>2.修复打印机操作弹窗点击遮罩关闭问题<br>3.思普云打印机支持远程标定"],
+		["2.8.9", "1.设置项收纳显示<br>2.增加思普云打印机标定功能"],
+		["2.8.8", "1.新增「云盒兼容性查询」:输入型号模糊搜索,查看兼容结果与实拍图"],
 		["2.8.7", "1.取消扫码枪WiFi信息上次记忆功能<br>2.更换挂起按钮位置<br>3.支持挂起多个联网码"],
 		["2.8.6", "1.修复免下载更新问题"],
 		["2.8.5", "1.优化使用体验"],
@@ -785,7 +803,7 @@
             "</div>";
         wrap.querySelector(".modal-head h4").textContent = title;
         /* 点遮罩关闭;配网二维码弹窗内容多,误触遮罩易丢输入,故点遮罩不关闭(× / 关闭 / Esc 仍可关) */
-        wrap.onclick = e => { if (e.target === wrap && !wrap.querySelector(".modal-box.qr-modal")) wrap.remove(); };
+        wrap.onclick = e => { if (e.target === wrap && !wrap.querySelector(".modal-box.qr-modal") && !wrap.querySelector(".modal-box.ops-modal")) wrap.remove(); };
         wrap.querySelector(".modal-x").onclick = () => wrap.remove();
         wrap.querySelectorAll("[data-close]").forEach(b => { b.onclick = () => wrap.remove(); });
         document.body.appendChild(wrap);
@@ -795,11 +813,11 @@
         if (e.key === "Escape") closeModalWrap();
     });
     /* 深色模式切换(写入本机记忆) */
-    document.getElementById("themeToggle").onclick = function () {
-        const dark = document.body.classList.toggle("dark");
+    function applyTheme(dark) {
+        document.body.classList.toggle("dark", dark);
         try { localStorage.setItem("YK_THEME", dark ? "dark" : "light"); } catch (e) { /* 隐私模式忽略 */ }
-        this.setAttribute("aria-pressed", dark ? "true" : "false");
-    };
+    }
+
 
     /* ========== 接口凭据(统一管理版) ==========
        管理员凭管理密码进入「管理员凭证设置」,生成加密 cred.json 上传到 GitHub 仓库根目录;
@@ -1136,7 +1154,7 @@
         let newer = null;   /* 检测到的新版信息 {ver,url,note} */
         try { inUrl.value = localStorage.getItem(UPDATE_URL_KEY) || ""; } catch (e) { /* 忽略 */ }
         function markBtn() {
-            const b = document.getElementById("updateBtn");
+            const b = document.getElementById("setDdUpdate");
             if (b) b.classList.add("has-new");
         }
         /* 检测到新版时的统一展示:版本号 + 更新内容面板 */
@@ -1243,13 +1261,11 @@
                 });
         };
     }
-    document.getElementById("updateBtn").onclick = openUpdateModal;
     /* 一键保存本地版:拉取最新在线版 html 存为本地文件,离线可用(在在线版页面里同样可用) */
-    document.getElementById("saveLocalBtn").onclick = function () {
-        const btn = this;
-        const label = btn.lastChild;
-        btn.disabled = true;
-        label.nodeValue = "下载中…";
+    function doDownloadLocal() {
+        const state = { disabled: false, text: "下载本地版" };
+        state.disabled = true;
+        state.text = "下载中…";
         updFetchText(UPDATE_URLS)
             .then(res => {
                 const m = res.t.match(/APP_VERSION\s*=\s*"([\d\.]+)"/);
@@ -1264,10 +1280,10 @@
                 setTimeout(() => URL.revokeObjectURL(a.href), 1000);
             })
             .catch(() => { alert("下载失败:所有源地址均不可达,请检查网络后重试"); })
-            .finally(() => { btn.disabled = false; label.nodeValue = "下载本地版"; });
-    };
-    /* 分享手机版:二维码 + 链接复制(手机版布局里此按钮自动隐藏) */
-    document.getElementById("shareBtn").onclick = function () {
+            .finally(() => { state.disabled = false; state.text = "下载本地版"; });
+    }
+    /* 分享手机版:二维码 + 链接复制 */
+    function openShareMobile() {
         const mUrl = PAGE_URL + "?m=1";
         const wrap = openModal("分享手机版",
             '<p class="modal-note">手机扫码直接打开,或复制链接发给同事;手机版自动适配手机布局,功能完全一致</p>' +
@@ -1327,7 +1343,8 @@
                 '<p class="modal-note">请输入管理密码,解锁表格中的「打印机操作」列(本次打开有效,刷新后恢复隐藏)</p>' +
                 '<input type="password" id="opsPass" placeholder="管理密码" autocomplete="off">',
                 '<button type="button" class="btn btn-ghost" data-close>取消</button>' +
-                '<button type="button" class="btn btn-primary" id="opsPassOk">解锁</button>');
+                '<button type="button" class="btn btn-primary" id="opsPassOk">解锁</button>',
+                "ops-modal");
             const inp = pw.querySelector("#opsPass");
             inp.focus();
             const tryUnlock = () => {
@@ -1357,18 +1374,21 @@
                 const info = updParseVer(res.t);
                 if (info && updIsNewer(info.ver, APP_VERSION)) {
                     updFound = { ver: info.ver, url: info.url || res.u, note: note || info.note || "" };
-                    document.getElementById("updateBtn").classList.add("has-new");
+                    const ub = document.getElementById("setDdUpdate");
+                    if (ub) ub.classList.add("has-new");
                 }
             })
             .catch(() => { /* 静默失败,不打扰 */ });
     })();
     /* 云端公告:拉取 notice.txt(多镜像),有内容则在页顶显示,可关闭;无公告 / 断网时静默 */
-    (function noticeInit() {
-        updFetchText(NOTICE_URLS)
+    function ykLoadNotice() {
+        return updFetchText(NOTICE_URLS)
             .then(res => {
-                const txt = res.t.trim();
-                if (!txt) return;
+                const txt = (res && res.t ? res.t : "").trim();
                 const wrap = document.getElementById("noticeWrap");
+                if (!wrap) return;
+                if (!txt) { wrap.style.display = "none"; return; }
+                if (localStorage.getItem("YK_NOTICE_ON") === "0") { wrap.style.display = "none"; return; }
                 const bar = document.createElement("div");
                 bar.className = "notice-bar";
                 const ic = document.createElement("span");
@@ -1382,7 +1402,10 @@
                 x.className = "n-x";
                 x.title = "关闭公告";
                 x.textContent = "×";
-                x.onclick = () => { wrap.style.display = "none"; };
+                x.onclick = function () {
+                    try { localStorage.setItem("YK_NOTICE_ON", "0"); } catch (e) { /* 忽略 */ }
+                    wrap.style.display = "none";
+                };
                 bar.appendChild(ic);
                 bar.appendChild(tx);
                 bar.appendChild(x);
@@ -1390,8 +1413,87 @@
                 wrap.appendChild(bar);
                 wrap.style.display = "block";
             })
-            .catch(() => { /* 静默:无公告或网络不通 */ });
+            .catch(() => { const w = document.getElementById("noticeWrap"); if (w) w.style.display = "none"; });
+    }
+    (function noticeInit() { ykLoadNotice(); })();
+
+    /* ========== 设置:显示公告 / 显示云盒兼容性搜索 / 界面颜色切换 + 工具入口 ========== */
+    (function settingsPanel() {
+        const setBtn = document.getElementById("setBtn");
+        const menu = document.getElementById("setDdMenu");
+        if (!setBtn || !menu) return;
+        const SET_NOTICE_KEY = "YK_NOTICE_ON";
+        const SET_CB_KEY = "YK_CB_SHOW";
+        const SET_THEME_KEY = "YK_THEME";
+        function getNoticeOn() { try { return localStorage.getItem(SET_NOTICE_KEY) !== "0"; } catch (e) { return true; } }
+        function setNoticeOn(on) { try { localStorage.setItem(SET_NOTICE_KEY, on ? "1" : "0"); } catch (e) { /* 忽略 */ } }
+        function getCompatOn() { try { return localStorage.getItem(SET_CB_KEY) !== "0"; } catch (e) { return true; } }
+        function setCompatOn(on) { try { localStorage.setItem(SET_CB_KEY, on ? "1" : "0"); } catch (e) { /* 忽略 */ } }
+        function applyCompatVisible(on) {
+            const card = document.getElementById("compatCard");
+            if (!card) return;
+            card.style.display = on ? "" : "none";
+        }
+        function applyTheme(on) {
+            document.body.classList.toggle("dark", on);
+            try { localStorage.setItem(SET_THEME_KEY, on ? "dark" : "light"); } catch (e) { /* 忽略 */ }
+        }
+        function openSettingsModal() {
+            openModal("设置",
+                '<p class="tip" style="margin:0 0 8px">页面显示与通知设置,保存在本机。</p>' +
+                '<div class="set-row"><label for="setNoticeChk">显示公告</label><input type="checkbox" id="setNoticeChk"></div>' +
+                '<div class="set-row"><label for="setCompatChk">显示云盒兼容性搜索</label><input type="checkbox" id="setCompatChk"></div>' +
+                '<div class="set-row"><label for="setThemeChk">界面颜色切换</label><input type="checkbox" id="setThemeChk"></div>',
+                '<button type="button" class="btn btn-ghost" data-close>关闭</button>');
+            const noticeChk = document.getElementById("setNoticeChk");
+            const compatChk = document.getElementById("setCompatChk");
+            const themeChk = document.getElementById("setThemeChk");
+            if (noticeChk) noticeChk.checked = getNoticeOn();
+            if (compatChk) compatChk.checked = getCompatOn();
+            if (themeChk) themeChk.checked = document.body.classList.contains("dark");
+            if (noticeChk) noticeChk.onchange = function () { setNoticeOn(!!noticeChk.checked); ykLoadNotice(); };
+            if (compatChk) compatChk.onchange = function () { setCompatOn(!!compatChk.checked); applyCompatVisible(!!compatChk.checked); };
+            if (themeChk) themeChk.onchange = function () { applyTheme(!!themeChk.checked); };
+            applyCompatVisible(getCompatOn());
+        }
+        function closeSetDd() {
+            const dd = document.getElementById("setDd");
+            if (dd) dd.classList.remove("open");
+            const b = document.getElementById("setBtn");
+            if (b) b.setAttribute("aria-expanded", "false");
+        }
+        function runSetAct(act) {
+            if (act === "page") { closeSetDd(); openSettingsModal(); }
+            else if (act === "update") { closeSetDd(); openUpdateModal(); }
+            else if (act === "dl") { closeSetDd(); doDownloadLocal(); }
+            else if (act === "share") { closeSetDd(); openShareMobile(); }
+        }
+        setBtn.onclick = function (e) {
+            e.stopPropagation();
+            const dd = document.getElementById("setDd");
+            const open = dd.classList.toggle("open");
+            setBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        };
+        menu.addEventListener("click", function (e) {
+            const b = e.target && e.target.closest ? e.target.closest(".set-dd-item") : null;
+            if (!b) return;
+            runSetAct(b.getAttribute("data-act"));
+        });
+        document.addEventListener("click", function (e) {
+            const dd = document.getElementById("setDd");
+            if (!dd) return;
+            if (dd.contains(e.target)) return;
+            dd.classList.remove("open");
+            setBtn.setAttribute("aria-expanded", "false");
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                const dd = document.getElementById("setDd");
+                if (dd && dd.classList.contains("open")) closeSetDd();
+            }
+        });
     })();
+
 </script>
 <script>
     /* ========== 批量查询(并发版) ========== */
@@ -1992,10 +2094,32 @@
     }
     /* 标定 / 初始化固件门槛:版本号形如 大版本.版本号.固件版本.云固件版本(例 1.040.5280.0015),第 3 段 ≥5280 才支持 */
     const FW_CALIB_MIN = 5280;
+    /* 固件版本归一化:空 / null / 占位符(如"—"、"-"、"?") → 空串;查询接口拿不到版本时用占位符填充,这里统一转为空串再参与判断 */
+    function opsVerOf(version) {
+        const v = String(version === undefined || version === null ? "" : version).trim();
+        if (!v || v === "—" || v === "-" || v === "?") return "";
+        return v;
+    }
     function fwCalibOk(version) {
-        const seg = String(version || "").trim().split(".");
+        const seg = opsVerOf(version).split(".");
         const n = parseInt(seg[2], 10);
         return !isNaN(n) && n >= FW_CALIB_MIN;
+    }
+    /* 版本号 ≥ 比较:兼容 1.040.5280.0015 / 1.01L08 / 1.01.8 等多种形态 */
+    function verNums(v) { const m = String(v || "").match(/\d+/g); return (m || []).map(Number); }
+    function verGte(a, b) {
+        const na = verNums(a), nb = verNums(b);
+        const len = Math.max(na.length, nb.length);
+        const pa = na.concat(new Array(len - na.length).fill(0));
+        const pb = nb.concat(new Array(len - nb.length).fill(0));
+        for (let i = 0; i < len; i++) { if (pa[i] !== pb[i]) return pa[i] > pb[i]; }
+        return true;
+    }
+    /* EC 前缀(54云 / YK-58R):标定门槛 — 固件版本 ≥ 1.01L08 或为空/未知时可标定(占位符按空处理) */
+    function fwEcCalibOk(version) {
+        const v = opsVerOf(version);
+        if (!v) return true;
+        return verGte(v, "1.01L08");
     }
     /* 是否 XY58B / XY58C 前缀(标定 / 初始化仅这两类设备支持) */
     function isXY58(devId) {
@@ -2005,6 +2129,7 @@
     /* 行内操作弹窗:设备操作 + 内容打印两组,浓度 / 速度仅 EC 前缀显示 */
     function openOpsModal(devId, version) {
         const isEc = String(devId).replace(/\s/g, "").toUpperCase().startsWith("EC");
+        const ver = opsVerOf(version);   /* 归一化:空 / 占位符 → 空串 */
         const wrap = openModal("打印机专属操作",
             '<p class="qr-dev"></p>' +
             '<p class="modal-note">以下操作将直接下发至该设备</p>' +
@@ -2012,8 +2137,9 @@
             '<div class="op-grid modal-ops" id="opsGrid"></div>' +
             '<p class="ops-group">自定义内容打印</p>' +
             '<div class="op-grid modal-ops" id="contentGrid"></div>',
-            '<button type="button" class="btn btn-ghost" data-close>关闭</button>');
-        if (version) OPS_FWVER[String(devId)] = String(version);   /* 固件版本按设备记住,子弹窗「← 返回」时用它还原 */
+            '<button type="button" class="btn btn-ghost" data-close>关闭</button>',
+            "ops-modal");
+        if (ver) OPS_FWVER[String(devId)] = ver;   /* 固件版本按设备记住,子弹窗「← 返回」时用它还原 */
         wrap.querySelector(".qr-dev").textContent = "设备编号:" + devId;
         const addOp = (sel, op) => {
             const b = document.createElement("button");
@@ -2035,11 +2161,13 @@
             { icon: "wifi",    cls: "op-sky",    label: "更换网络配置",  show: true, run: () => promptSwitch(devId) },
             { icon: "receipt", cls: "op-green",  label: "打印测试小票",  show: true, run: () => printTicket(devId) },
             { icon: "tag",     cls: "op-teal",   label: "打印测试条码",  show: true, run: () => printBarcode(devId) },
-            { icon: "calib",   cls: "op-green",  label: "打印机标定",    show: isXY58(devId),
-              disabled: !fwCalibOk(version), hint: "打印机固件版本不够(需版本号 " + FW_CALIB_MIN + " 及以上)",
-              run: () => sendHexCmd(devId, "1B 83 0D 0A") },
+            { icon: "calib",   cls: "op-green",  label: "打印机标定",
+              show: isEc || isXY58(devId),
+              disabled: isEc ? !fwEcCalibOk(ver) : !fwCalibOk(ver),
+              hint: "打印机固件版本不够,请先更新打印机固件(需版本号 " + (isEc ? "1.01L08" : FW_CALIB_MIN) + " 及以上)",
+              run: () => sendHexCmd(devId, isEc ? "1D 28 7E" : "1B 83 0D 0A") },
             { icon: "power",   cls: "op-amber",  label: "打印机初始化",  show: isXY58(devId),
-              disabled: !fwCalibOk(version), hint: "打印机固件版本不够(需版本号 " + FW_CALIB_MIN + " 及以上)",
+              disabled: !fwCalibOk(ver), hint: "打印机固件版本不够(需版本号 " + FW_CALIB_MIN + " 及以上)",
               run: () => sendHexCmd(devId, "1B 82 0D 0A") },
             { icon: "droplet", cls: "op-violet", label: "54云/YK-58R云改打印浓度", show: isEc, run: () => openDensityModal(devId) },
             { icon: "gauge",   cls: "op-violet", label: "54云/YK-58R云改打印速度", show: isEc, run: () => openSpeedModal(devId) },
@@ -3653,21 +3781,9 @@ PRINT
     function upgradeFirmware(deviceId) {
         const devId = String(deviceId || "").trim();
         if (!devId) { alert("缺少设备编号,请从查询表格行内发起操作"); return; }
-        const modal = openModal("固件文件升级",
-            '<label for="upgradeVersionInput">固件版本号</label>' +
-            '<input type="text" id="upgradeVersionInput" placeholder="例如:V1.0.0" autocomplete="off">' +
-            '<p class="modal-note" style="margin-top:12px;">确认后将打开文件选择器,固件文件会转为十六进制后下发</p>',
-            '<button type="button" class="btn btn-ghost" data-close>取消</button>' +
-            '<button type="button" class="btn btn-primary" id="upgradeConfirmBtn">确认并选择文件</button>');
-        modal.querySelector("#upgradeVersionInput").focus();
-        modal.querySelector("#upgradeConfirmBtn").onclick = function () {
-            const version = modal.querySelector("#upgradeVersionInput").value.trim();
-            if (!version) { alert("请输入固件版本号"); return; }
-            upgradeDeviceId = devId;
-            upgradeVersion = version;
-            modal.remove();
-            document.getElementById("fileInput").click();
-        };
+        upgradeDeviceId = devId;
+        upgradeVersion = "";
+        document.getElementById("fileInput").click();
     }
     function stringToHexUpper(str) {
         const encoder = new TextEncoder();
@@ -3806,7 +3922,7 @@ PRINT
     }
 </script>
 <script>
-const CB_DATA = [
+var CB_DATA = [
   ["Deili 得力","DL-720w（NEW）","是","https://cdn.nlark.com/yuque/0/2025/png/39055795/1756878305002-fbe43ea9-b441-4fdc-9c9b-1caf08b95747.png","",[]],
   ["Xprinter芯烨","XP-58IIM","是","https://cdn.nlark.com/yuque/0/2025/png/39055795/1756878340739-53e54b83-100d-489a-acba-5aa6aa4f6760.png","",[]],
   ["Gprinter佳博","GP-3120TUB","是","https://cdn.nlark.com/yuque/0/2025/png/39055795/1756878371237-1a3caf69-8036-48eb-bfa1-874279e0e9d9.png","",["https://cdn.nlark.com/yuque/0/2026/png/28362692/1781353869680-254c56c3-6752-4494-abb7-82bd66dfc710.png"]],
@@ -4226,7 +4342,7 @@ const CB_DATA = [
     const quick = card.querySelector("#cbQuick");
     const stat = card.querySelector("#cbStat");
     const results = card.querySelector("#cbResults");
-    const UPDATED = "2026-11-24";
+    let UPDATED = "2026-11-24";
     const LIMIT = 80;
     const IDLE_STAT = "共收录 " + CB_DATA.length + " 个型号 · 数据更新于 " + UPDATED;
     const QUICK = ["佳博", "芯烨", "得力", "惠普", "爱普生", "TSC", "汉印", "映美"];
@@ -4410,6 +4526,45 @@ const CB_DATA = [
             window.open(it.img, "_blank", "noopener");
         }
     }
+    /* 手动重新同步:拉取语雀云盒兼容表最新内容,替换内置数据 */
+    async function ykSyncCB() {
+        const SYNC_URL = "https://hzecool.yuque.com/api/docs/wytoyhy0fq56prq0?include_contributors=true&include_like=true&include_hits=true&merge_dynamic_data=false&book_id=37890283";
+        stat.textContent = "正在从语雀同步最新数据…";
+        try {
+            const r = await fetch(SYNC_URL);
+            const j = await r.json();
+            const content = JSON.parse(j.data.content);
+            const sheetStr = content.sheet;
+            const bytes = new Uint8Array(sheetStr.length);
+            for (let i = 0; i < sheetStr.length; i++) bytes[i] = sheetStr.charCodeAt(i) & 0xff;
+            const ds = new DecompressionStream("deflate");
+            const stream = new Blob([bytes]).stream().pipeThrough(ds);
+            const buf = await new Response(stream).arrayBuffer();
+            const txt = new TextDecoder().decode(buf);
+            const arr = JSON.parse(txt);
+            const sh = arr[0];
+            const data = sh.data;
+            const newList = [];
+            const rowKeys = Object.keys(data);
+            for (let i = 1; i < rowKeys.length; i++) {
+                const cells = data[rowKeys[i]];
+                const c0 = cells && cells[0] ? String(cells[0].v || "") : "";
+                const c1 = cells && cells[1] ? String(cells[1].v || "") : "";
+                const c2 = cells && cells[2] ? String(cells[2].v || "") : "";
+                const c3 = cells && cells[3] ? String(cells[3].v || "") : "";
+                const c4 = cells && cells[4] ? String(cells[4].v || "") : "";
+                const c5 = cells && cells[5] ? cells[5].v : "";
+                newList.push([c0, c1, c2, c3, c4, Array.isArray(c5) ? c5 : []]);
+            }
+            CB_DATA.length = 0;
+            newList.forEach(function (r) { CB_DATA.push(r); });
+            UPDATED = "2026-12-09";
+            stat.textContent = "已同步 " + CB_DATA.length + " 条 · 数据更新于 " + UPDATED;
+            setTimeout(function () { run(); }, 150);
+        } catch (e) {
+            stat.textContent = "同步失败: " + String(e && e.message ? e.message : e) + ";可稍后点「重新同步」重试";
+        }
+    }
     function reset() {
         results.hidden = true;
         results.innerHTML = "";
@@ -4435,6 +4590,7 @@ const CB_DATA = [
         if (e.key === "Escape" && input.value) { input.value = ""; run(); }
     });
     clearBtn.onclick = function () { input.value = ""; run(); input.focus(); };
+    document.getElementById("cbSyncBtn").onclick = function () { ykSyncCB(); };
     quick.addEventListener("click", function (e) {
         const b = e.target.closest("[data-q]");
         if (!b) return;
